@@ -1,0 +1,74 @@
+# Findings: Phase 1 | Retail customer retention and sales analysis
+
+**Dataset:** [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), a UK-based online giftware retailer, covering 1 December 2009 to 9 December 2011. Monthly comparisons use **complete months** from December 2009 through November 2011. RFM metrics use identifiable customers, with an observation cutoff of **10 December 2011**. Sales figures are merchandise sales in GBP after the cleaning rules described in [README.md](README.md).
+
+> **Interpretation note:** RFM segment percentages are calculated over **5,833 scored customers and their £16.41M net merchandise sales**, not all retailer transactions. Missing customer IDs prevent some sales from being assigned to customer segments.
+
+## Finding 1: A minority of identifiable customers generates most net sales
+
+**Champions account for 1,300 of 5,833 scored customers (22.3%) but contribute £11.40M (69.5%) of their net merchandise sales.** Champions and Loyal combined comprise **2,503 customers (42.9%)** and contribute **85.0%** of scored customers' net sales. Conversely, **2,088 Low value / dormant customers (35.8%)** contribute only **4.5%**.
+
+| Segment | Customers | Share of customers | Net sales | Share of net sales | Avg recency (days) | Avg orders |
+|---|---:|---:|---:|---:|---:|---:|
+| Champions | 1,300 | 22.3% | £11,404,795 | 69.5% | 19.0 | 16.9 |
+| Loyal | 1,203 | 20.6% | £2,548,153 | 15.5% | 72.5 | 5.7 |
+| At risk (previously high value) | 245 | 4.2% | £962,858 | 5.9% | 342.9 | 8.8 |
+| Low value / dormant | 2,088 | 35.8% | £741,346 | 4.5% | 378.3 | 1.5 |
+| Slipping away | 436 | 7.5% | £528,104 | 3.2% | 372.3 | 3.5 |
+| Recent, lower value | 561 | 9.6% | £229,617 | 1.4% | 26.8 | 1.8 |
+
+![Share of net merchandise sales by RFM segment](charts/sales_by_segment.png)
+
+**Decision supported:** Protect high-value Champions and Loyal relationships with differentiated service, relevant offers and engagement. This is a **revenue-protection** priority, not evidence that giving these customers larger discounts will generate incremental profit. Evaluate retention and contribution margin before scaling incentives.
+
+## Finding 2: A small, previously valuable group has become inactive
+
+The **245 At risk (previously high value) customers** previously generated **£962,858 in net merchandise sales** (approximately **£3,930 per customer**, or **5.9%** of scored-customer net sales). They averaged **8.8 purchase invoices**, but their last observed purchase was **342.9 days** before the cutoff on average. Champions, by contrast, averaged about **£8,773 per customer** and **19.0 days** of recency.
+
+**Decision supported:** Test a **targeted win-back experiment** for this group, prioritising historical value alongside recency and purchase frequency. Reserve a comparable holdout group to measure incremental repeat purchases, contribution margin after incentives, and ROI. The £962,858 is **historical sales, not revenue guaranteed to be recovered**. Targeted outreach may be more efficient than broad marketing, but its cost-effectiveness remains to be tested.
+
+## Finding 3: Observed sales peak in November in both years
+
+Net merchandise sales reached **£1,400,412 in November 2010** and **£1,432,732 in November 2011**, an increase of approximately **2.3%**. September through November accounted for **36.1%** of the first complete December-to-November period's net sales and **37.5%** of the second. Relatively weak months included **April 2011 (£482,878)**, **February 2011 (£500,494)** and **February 2010 (£527,144)**. Net sales across the two complete annual periods rose from approximately **£9.19M to £9.35M (+1.8%)**.
+
+![Monthly gross and net merchandise sales](charts/monthly_sales.png)
+
+**Decision supported:** Plan stock, staffing and campaign capacity around the observed September-to-November build-up. Forecast comparisons should account for the pre-Christmas peak, but **two observed annual cycles are insufficient to establish a robust long-term seasonal pattern**. Phase 2 will test simple weekly forecast baselines rather than claim proven forecast accuracy.
+
+## Data quality and sensitivity findings
+
+### Cross-sheet overlap and within-sheet repeats
+
+- The source sheets overlap from **1 December 2010 08:26** to **9 December 2010 20:01**. Removing **22,523 confirmed cross-sheet copies** removed **£377,488.45 of signed line value**.
+- Another **11,812 within-sheet repeated lines** were **kept and flagged** because identical lines can be legitimate separate purchases. Together, **22,523 + 11,812 = 34,335**, reconciling the raw duplicate count.
+- Of the retained repeats, **11,731 are sale lines**, contributing **£57,092.82**, or **0.29% of gross merchandise sales**. This measures the sensitivity of **gross sales** to retained repeated sale lines; it is not a full alternate net-sales calculation.
+
+### Customer ID coverage
+
+- **243,007 raw lines (22.8%)** lack a customer number.
+- Among cleaned sale and return lines, **78.0% of rows** have a customer number, accounting for **86.5% of net merchandise sales**. The remaining **13.5%** of net merchandise sales cannot be allocated to identifiable customer segments.
+- RFM excludes **19** otherwise identified customers with zero or negative net monetary value. Customer-segment insights therefore describe the **scored population**, not every transaction or every customer.
+
+### Returns and January 2011 anomaly
+
+- Across complete months, merchandise returns total approximately **£545,530**, or **2.9%** of approximately **£19.08M gross merchandise sales**.
+- **January 2011 returns were approximately £91,526** (about **13.6%** of that month's gross merchandise sales). A single recorded cancellation of **£77,183.60** accounts for approximately **84.3%** of January returns.
+- This establishes **concentration in one cancellation**, but does **not** establish why the customer returned the goods or whether the cancellation corresponds to a particular original purchase. Invoice matching and root-cause investigation remain open.
+
+### Large invoices and non-product records
+
+- The **top 10 sale invoices** account for **3.01%** of gross merchandise sales. Large transactions were retained rather than automatically treated as errors, given the retailer's wholesale activity.
+- **5,992 non-product lines** have a combined signed value of **-£70,366.51** and are excluded from merchandise sales. Examples include postage (`DOT`, `POST`), Amazon fees (`AMAZONFEE`), manual entries (`M`), bad-debt adjustments (`B`) and bank charges.
+- **5,938 adjustment-review lines** have a combined signed value of **£0.00** and are excluded from merchandise sales pending classification review.
+
+## Limitations
+
+1. The dataset covers **one UK retailer and two Christmas seasons**; conclusions may not generalise to other retailers or years.
+2. Returns are booked on their recorded dates and **not matched to original purchase invoices**, which can distort monthly net-sales comparisons.
+3. Missing customer numbers mean RFM does not cover all merchandise revenue; identified transactions represent **86.5%** of net merchandise sales.
+4. RFM uses rank-based quintiles and analyst-defined segment thresholds. Different cutoffs or rules could change the segment sizes and business priorities.
+5. The oldest observed cohorts may have made purchases before the data begins; cohort analysis must acknowledge left-censoring.
+6. Wholesale-sized transactions and unusual cancellations can affect monthly totals. The January 2011 anomaly illustrates this risk.
+7. The duplicate sensitivity calculation covers retained **sale** lines, not every possible alternate treatment of all repeated records.
+
+
