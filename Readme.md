@@ -113,13 +113,13 @@ retail-retention-analysis/
 ## Project status
 
 **Phase 1 (Week 3)**
-- [ ] Colab notebook and repository set up
-- [ ] Data loaded and cached, row counts match UCI
-- [ ] Raw audit reproduced with my own numbers
-- [ ] Types fixed, descriptions filled, sheet overlap removed, repeats flagged
-- [ ] Lines classified and outliers inspected
-- [ ] Monthly gross and net sales reconciled
-- [ ] RFM segments built and thresholds documented
+- [x] Colab notebook and repository set up
+- [x] Data loaded and cached, row counts match UCI
+- [x] Raw audit reproduced with my own numbers
+- [x] Types fixed, descriptions filled, sheet overlap removed, repeats flagged
+- [x] Lines classified and outliers inspected
+- [x] Monthly gross and net sales reconciled
+- [x] RFM segments built and thresholds documented
 
 **Phase 2 (Week 4)**
 - [ ] Cohort repeat rates with confidence intervals
