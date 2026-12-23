@@ -64,23 +64,23 @@ Filled in from my own notebook run. Nothing here is published until it has been 
 | Check | Result |
 | --- | ---: |
 | Rows in the two sheets combined | 1,067,371 (matches the UCI listing) |
-| Rows per sheet | [from notebook] |
-| Overlap window between sheets | [from notebook] |
-| Missing customer number | [from notebook] |
-| Missing product description | [from notebook] |
-| Exact repeated rows after the first occurrence | [from notebook] |
-| Negative quantity | [from notebook] |
-| Zero unit price | [from notebook] |
-| Negative unit price | [from notebook] |
+| Rows per sheet | 2009–2010: 525,461; 2010–2011: 541,910 |
+| Overlap window between sheets | 2010-12-01 08:26 to 2010-12-09 20:01 |
+| Missing customer number | 243,007 (22.8%) |
+| Missing product description | 4,382 (0.4%) |
+| Exact repeated rows after the first occurrence | 34,335 |
+| Negative quantity | 	22,950 |
+| Zero unit price | 6,202 |
+| Negative unit price | 5 |
 
 ## Cleaning log
 
 | Step | Rows affected | Sales value affected | Decision |
 | --- | ---: | ---: | --- |
-| Unparseable date, quantity or price | [from notebook] | [from notebook] | [my decision] |
-| Cross-sheet overlap removed | [from notebook] | [from notebook] | [my decision] |
-| Within-sheet repeats kept and flagged | [from notebook] | [from notebook] | [my decision] |
-| Adjustments under review | [from notebook] | [from notebook] | [my decision] |
+| Unparseable date, quantity or price | 0 | £0 | No records required removal. |
+| Cross-sheet overlap removed | 22,523 | £377,488.45 | Removed matching records from the second sheet to prevent double-counting. |
+| Within-sheet repeats kept and flagged | 11,812 | £57,092.82* | Retained because identical transaction lines may represent legitimate purchases. |
+| Adjustments under review | 5,938 | £0.00 | Excluded from merchandise sales pending further review. |
 
 ## How to run (Google Colab)
 
